@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>مهامي لليوم | My Tasks Today</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      direction: rtl;
+      transition: background-color 0.5s;
+    }
+    .top-banner img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 26px;
+      color: #e91e63;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .motiv {
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 15px 20px;
+      margin: 20px 0;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: #e91e63;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      max-width: 800px;
+    }
+    .date {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+    .main {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+      width: 100%;
+      max-width: 1100px;
+    }
+    .tasks, .sidebar {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    }
+    .tasks { flex: 2; }
+    .sidebar { flex: 1; min-width: 250px; }
+    .task {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .task input[type="checkbox"] { margin-left: 10px; }
+    textarea, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+      font-family: 'Cairo', sans-serif;
+    }
+    .section-title {
+      color: #e91e63;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+    .water-tracker img {
+      width: 30px;
+      margin: 3px;
+      cursor: pointer;
+    }
+    .prayers {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .prayer {
+      display: flex;
+      align-items: center;
+    }
+    .prayer input { margin-left: 10px; }
+    .timer-section {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .timer-display {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .timer-buttons button {
+      background-color: #e91e63;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      margin: 0 5px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    @media(max-width: 768px){ .main { flex-direction: column; } }
+  </style>
+
+<style>
+    header.slide-banner {
+        animation: slideDown 1.2s ease forwards;
+        overflow: hidden;
+    }
+    header.slide-banner img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 14px;
+    }
+    @keyframes slideDown {
+        0% {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+<header class="slide-banner">
+  <img src="images/header_banner.jpg.jpg" alt="Banner">
+</header>
+<div style="height:14px;"></div>
+
+  <h1>مهامي لليوم | My Tasks Today</h1>
+  <div class="date" id="todayDate"></div>
+  <div class="motiv" id="motivationText">أنتِ قادرة على الإنجاز 🌸</div>
+  <div class="main">
+    <div class="tasks">
+      <div class="section-title">قائمة المهام</div>
+      <div id="taskList"></div>
+      <div class="section-title">ملاحظات</div>
+      <textarea rows="4" placeholder="اكتبي ملاحظاتك هنا..."></textarea>
+    </div>
+    <div class="sidebar">
+      <div style="display: flex; gap: 10px;">
+        <div style="flex: 1;">
+          <div class="section-title">الجو</div>
+          <select id="weather">
+            <option>☀️ مشمس</option>
+            <option>☁️ غائم</option>
+            <option>🌧️ ممطر</option>
+            <option>❄️ مثلج</option>
+          </select>
+        </div>
+        <div style="flex: 1;">
+          <div class="section-title">المود</div>
+          <select id="mood">
+            <option>😄 سعيدة</option>
+            <option>😴 مرهقة</option>
+            <option>😢 حزينة</option>
+            <option>🤩 متحمسة</option>
+          </select>
+        </div>
+      </div>
+      <div class="section-title">شرب الماء</div>
+      <div class="water-tracker" id="waterTracker"></div>
+      <div style="display: flex; gap: 10px;">
+        <div style="flex: 1;">
+          <div class="section-title">الصلوات</div>
+          <div class="prayers">
+            <div class="prayer"><input type="checkbox"> الفجر</div>
+            <div class="prayer"><input type="checkbox"> الظهر</div>
+            <div class="prayer"><input type="checkbox"> العصر</div>
+            <div class="prayer"><input type="checkbox"> المغرب</div>
+            <div class="prayer"><input type="checkbox"> العشاء</div>
+          </div>
+        </div>
+        <div style="flex: 1;">
+          <div class="section-title">التحديات اليومية</div>
+          <div class="prayers">
+            <div class="prayer"><input type="checkbox"> ابتسمي في وجه أحد 😊</div>
+            <div class="prayer"><input type="checkbox"> اشربي 6 أكواب ماء 💧</div>
+            <div class="prayer"><input type="checkbox"> رتبي مكتبك 🎀</div>
+            <div class="prayer"><input type="checkbox"> خصصي وقتًا لنفسك 🕯️</div>
+            <div class="prayer"><input type="checkbox"> اكتبي شيئًا جميلًا عنك 💌</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-title">🌟 اليوم أنجزتِ...</div>
+      <textarea rows="3" placeholder="اكتبي شيئًا جميلاً أنجزته اليوم..."></textarea>
+    </div>
+  </div>
+  <div class="timer-section">
+    <div class="section-title">⏱️ مؤقت الدراسة</div>
+    <div class="timer-display" id="studyTimer">25:00</div>
+    <div class="timer-buttons">
+      <button onclick="startTimer()">ابدئي</button>
+      <button onclick="pauseTimer()">إيقاف</button>
+      <button onclick="resetTimer()">إعادة</button>
+    </div>
+  </div>
+
+  <!-- رابط الإنستغرام أسفل الموقع -->
+  <div style="text-align: center; margin-top: 40px;">
+    <a href="https://www.instagram.com/bloom_i_t_store/" target="_blank" style="text-decoration: none; color: #e91e63; font-weight: bold; display: inline-flex; align-items: center; gap: 8px;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" style="width: 24px; height: 24px; border-radius: 6px;">
+      @bloom_i_t_store
+    </a>
+  </div>
+
+  <script>
+    const today = new Date();
+    document.getElementById("todayDate").innerText = today.toDateString();
+    const motivationList = ["أنتِ قادرة على الإنجاز 🌸", "كل خطوة تقربك من هدفك 💪", "ابدئي الآن ولو بخطوة صغيرة 🚶‍♀️", "يوم جديد، فرصة جديدة 💫"];
+    const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+    document.getElementById("motivationText").innerText = motivationList[dayOfYear % motivationList.length];
+    const taskList = document.getElementById("taskList");
+    for (let i = 1; i <= 10; i++) {
+      const div = document.createElement("div");
+      div.className = "task";
+      div.innerHTML = `<input type="checkbox" id="task${i}"><input type="text" placeholder="مهمة ${i}" />`;
+      taskList.appendChild(div);
+    }
+    const waterTracker = document.getElementById("waterTracker");
+    let cups = 8, current = 0;
+    for (let i = 0; i < cups; i++) {
+      const img = document.createElement("img");
+      img.src = "images/water_empty.png";
+      img.onclick = () => { current = i + 1; updateWater(); };
+      waterTracker.appendChild(img);
+    }
+    function updateWater() {
+      const imgs = waterTracker.querySelectorAll("img");
+      imgs.forEach((img, index) => {
+        img.src = index < current ? "images/water_full.png" : "images/water_empty.png";
+      });
+    }
+    let timer, timeLeft = 25 * 60;
+    function updateTimerDisplay() {
+      const minutes = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const seconds = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById("studyTimer").innerText = `${minutes}:${seconds}`;
+    }
+    function startTimer() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+    function pauseTimer() {
+      if (timer) clearInterval(timer);
+    }
+    function resetTimer() {
+      pauseTimer();
+      timeLeft = 25 * 60;
+      updateTimerDisplay();
+    }
+    updateTimerDisplay();
+    const pastelColors = [
+      '#ffe6eb', '#fff2e6', '#fffde6', '#e6fff2', '#e6f7ff', '#f3e6ff', '#f7f7f7'
+    ];
+    const currentDay = today.getDay();
+    document.body.style.backgroundColor = pastelColors[currentDay];
+  </script>
+</body>
+</html>
